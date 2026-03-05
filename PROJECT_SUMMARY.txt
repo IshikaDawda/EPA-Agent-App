@@ -1,0 +1,80 @@
+EPA AGENT MICROSERVICES APPLICATION
+===================================
+
+PROJECT STRUCTURE:
+-----------------
+✓ 5 Microservices: Eureka, Gateway, M1, M2, M3
+✓ Spring Boot 3.2.0 + Spring Cloud 2023.0.0
+✓ H2 In-Memory Databases
+✓ Java 17
+
+SERVICES:
+--------
+1. Eureka Server (8761) - Service Discovery
+2. API Gateway (8080) - Entry Point
+3. Service M1 (8081) - Products (Normal latency)
+4. Service M2 (8082) - Orders (DEGRADING latency - 5h cycle)
+5. Service M3 (8083) - Transactions (Heavy DB + External calls)
+
+KEY FEATURES:
+------------
+✓ M2 latency increases over 5 hours using CPU-intensive operations
+✓ M2 recovers to normal after 5 hours (10-hour cycle)
+✓ NO Thread.sleep() - all latency from actual CPU/IO work
+✓ M3 has complex database queries (JOINs, aggregations)
+✓ M3 makes external HTTP calls via Feign
+✓ All services with H2 database and sample data
+✓ Full service discovery and routing
+
+FILES CREATED:
+-------------
+✓ pom.xml (parent)
+✓ 5 service modules with complete code
+✓ README.md (comprehensive documentation)
+✓ QUICK_START.md (quick reference)
+✓ start-all.sh (automated startup)
+✓ stop-all.sh (automated shutdown)
+✓ test-apis.sh (API testing)
+✓ .gitignore
+
+QUICK START:
+-----------
+1. mvn clean install
+2. ./start-all.sh
+3. ./test-apis.sh
+
+LATENCY SIMULATION:
+------------------
+M2 Service:
+- Hours 0-5: Latency increases (CPU-intensive work scales up)
+- Hours 5-10: Normal latency (recovery phase)
+- Hours 10+: Cycle repeats
+
+M3 Service:
+- Complex SQL queries with JOINs
+- Database aggregations (COUNT, SUM, GROUP BY)
+- External HTTP calls to jsonplaceholder.typicode.com
+- Multiple sequential database operations
+
+NO THREAD SLEEPS USED:
+- Prime number calculations
+- String operations
+- Mathematical operations
+- List manipulations
+- Hash calculations
+- Database query complexity
+- Network I/O
+
+ENDPOINTS TO TEST:
+-----------------
+M1: http://localhost:8080/m1/api/products
+M2: http://localhost:8080/m2/api/orders
+M2 Status: http://localhost:8082/api/orders/latency-status
+M3: http://localhost:8080/m3/api/transactions/account/1001/analytics
+
+MONITORING:
+----------
+Eureka: http://localhost:8761
+H2 Consoles: http://localhost:808[1-3]/h2-console
+
+READY TO USE!

@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: service-m1
+          uri: lb://service-m1
+          predicates:
+            - Path=/m1/**
+          filters:
+            - StripPrefix=1
+        - id: service-m2
+          uri: lb://service-m2
+          predicates:
+            - Path=/m2/**
+          filters:
+            - StripPrefix=1
+        - id: service-m3
+          uri: lb://service-m3
+          predicates:
+            - Path=/m3/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG

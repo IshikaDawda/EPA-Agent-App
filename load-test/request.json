@@ -1,0 +1,95 @@
+{
+  "scenarios": [
+    {
+      "name": "M1 Products - Get All",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m1/api/products",
+      "weight": 20
+    },
+    {
+      "name": "M1 Products - Get by ID",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m1/api/products/1",
+      "weight": 15
+    },
+    {
+      "name": "M1 Products - Search",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m1/api/products/search?name=laptop",
+      "weight": 10
+    },
+    {
+      "name": "M1 Products - Create",
+      "method": "POST",
+      "url": "http://host.docker.internal:8080/m1/api/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "Load Test Product",
+        "price": 99.99,
+        "category": "Electronics"
+      },
+      "weight": 5
+    },
+    {
+      "name": "M2 Orders - Get All",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m2/api/orders",
+      "weight": 20
+    },
+    {
+      "name": "M2 Orders - Get by ID",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m2/api/orders/1",
+      "weight": 15
+    },
+    {
+      "name": "M2 Orders - By Status",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m2/api/orders/status/PENDING",
+      "weight": 10
+    },
+    {
+      "name": "M3 Transactions - Get All",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m3/api/transactions",
+      "weight": 15
+    },
+    {
+      "name": "M3 Transactions - Get by ID",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m3/api/transactions/1",
+      "weight": 10
+    },
+    {
+      "name": "M3 Transactions - Account Analysis",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m3/api/transactions/account/1001/analysis",
+      "weight": 5
+    },
+    {
+      "name": "Health Checks - M1",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m1/api/products/health",
+      "weight": 2
+    },
+    {
+      "name": "Health Checks - M2",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m2/api/orders/health",
+      "weight": 2
+    },
+    {
+      "name": "Health Checks - M3",
+      "method": "GET",
+      "url": "http://host.docker.internal:8080/m3/api/transactions/health",
+      "weight": 2
+    }
+  ],
+  "configuration": {
+    "duration": "24h",
+    "rps": 100,
+    "description": "Load test configuration for EPA Agent microservices at 100 RPS for 24 hours"
+  }
+}
